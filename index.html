@@ -9,7 +9,7 @@
     <!-- Fonte moderna do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -18,7 +18,8 @@
             --gold-primary: #f5a623;
             --gold-light: #ffd166;
             --whatsapp-green: #25D366;
-            --whatsapp-hover: #1ebe5d;
+            --whatsapp-bright: #2ef577;
+            --whatsapp-dark: #169c48;
             --text-main: #ffffff;
             --text-muted: #a0a5b1;
         }
@@ -32,7 +33,7 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.15) 0%, transparent 60%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.16) 0%, transparent 60%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -50,12 +51,11 @@
             border-radius: 24px;
             padding: 36px 24px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
             position: relative;
             overflow: hidden;
         }
 
-        /* Brilho superior no card */
         .container::before {
             content: '';
             position: absolute;
@@ -68,13 +68,13 @@
         }
 
         .logo-wrapper {
-            width: 150px;
-            height: 150px;
+            width: 148px;
+            height: 148px;
             margin: 0 auto 20px;
             border-radius: 50%;
             padding: 4px;
             background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), #8a5a00);
-            box-shadow: 0 0 25px rgba(245, 166, 35, 0.35);
+            box-shadow: 0 0 28px rgba(245, 166, 35, 0.35);
         }
 
         .logo-wrapper img {
@@ -118,7 +118,7 @@
             color: var(--text-muted);
             font-size: 15px;
             line-height: 1.5;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .benefits {
@@ -126,8 +126,8 @@
             background: rgba(255, 255, 255, 0.03);
             border-radius: 16px;
             padding: 16px 20px;
-            margin-bottom: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .benefit-item {
@@ -149,34 +149,123 @@
             flex-shrink: 0;
         }
 
+        /* Indicador ao vivo acima do botão */
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #7ef2a6;
+            margin-bottom: 10px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--whatsapp-bright);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--whatsapp-bright);
+            animation: blink 1.4s infinite;
+        }
+
+        /* BOTÃO SUPER CHAMATIVO */
         .cta-button {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
+            justify-content: space-between;
             width: 100%;
-            background: var(--whatsapp-green);
-            color: #091e10;
-            font-weight: 800;
-            font-size: 16px;
-            padding: 18px 24px;
-            border-radius: 14px;
+            background: linear-gradient(180deg, var(--whatsapp-bright) 0%, var(--whatsapp-green) 100%);
+            color: #051c0d;
+            padding: 16px 22px;
+            border-radius: 16px;
+            border: 2px solid #8affb2;
+            border-bottom: 5px solid var(--whatsapp-dark);
             text-decoration: none;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
-            animation: pulse 2.2s infinite;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            animation: ctaPulse 2s infinite ease-in-out;
+        }
+
+        /* Feixe de brilho passando pelo botão */
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.55),
+                transparent
+            );
+            animation: shine 2.8s infinite;
         }
 
         .cta-button:hover {
-            background: var(--whatsapp-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.06);
         }
 
-        .cta-button svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
+        .cta-button:active {
+            transform: translateY(1px);
+            border-bottom-width: 2px;
+        }
+
+        .cta-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            z-index: 1;
+        }
+
+        .cta-icon-box {
+            background: rgba(5, 28, 13, 0.14);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cta-icon-box svg {
+            width: 26px;
+            height: 26px;
+            fill: #051c0d;
+        }
+
+        .cta-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cta-main-text {
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: -0.2px;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+
+        .cta-sub-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0b3b1c;
+            margin-top: 3px;
+        }
+
+        .cta-arrow {
+            font-size: 22px;
+            font-weight: 900;
+            z-index: 1;
+            animation: arrowMove 1.2s infinite ease-in-out;
         }
 
         .privacy-note {
@@ -196,17 +285,37 @@
             text-align: center;
         }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        /* Animações */
+        @keyframes ctaPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(46, 245, 119, 0.6);
+            }
+            50% {
+                transform: scale(1.025);
+                box-shadow: 0 12px 35px rgba(37, 211, 102, 0.65), 0 0 0 12px rgba(46, 245, 119, 0);
+            }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            45%, 100% { left: 160%; }
+        }
+
+        @keyframes arrowMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
         }
     </style>
 </head>
 <body>
 
     <main class="container">
-        <!-- Logo da Leão E-Bikes (salve sua imagem como logo.png na mesma pasta) -->
         <div class="logo-wrapper">
             <img src="logo.png" alt="Logo Leão E-Bikes">
         </div>
@@ -236,11 +345,24 @@
             </div>
         </div>
 
+        <div class="live-status">
+            <span class="live-dot"></span>
+            <span>Acesso liberado • Ofertas ativas hoje</span>
+        </div>
+
         <a href="https://whatsapp.com/channel/0029Vb9HVWp4CrfjRz2Ft12r" target="_blank" rel="noopener noreferrer" class="cta-button">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.337.982.843.811l3.095-1.044A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
-            </svg>
-            ENTRAR NO CANAL DO WHATSAPP
+            <div class="cta-left">
+                <div class="cta-icon-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.337.982.843.811l3.095-1.044A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                    </svg>
+                </div>
+                <div class="cta-text-group">
+                    <span class="cta-main-text">Entrar no Canal Agora</span>
+                    <span class="cta-sub-text">Toque aqui • 100% Gratuito</span>
+                </div>
+            </div>
+            <span class="cta-arrow">→</span>
         </a>
 
         <div class="privacy-note">
